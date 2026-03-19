@@ -9,16 +9,15 @@ import com.fag.lucasmartins.arquitetura_software.model.repository.jpa.ProdutoRep
 import com.fag.lucasmartins.arquitetura_software.model.repository.mapper.ProdutoEntityMapper;
 
 @Component
-public class ProdutoRepositoryImpl implements ProdutoRepository {
+public abstract class ProdutoRepositoryImpl implements ProdutoRepository {
     private final  ProdutoRepositoryJpa produtoRepositoryJpa;
     public ProdutoRepositoryImpl(ProdutoRepositoryJpa produtoRepositoryJpa) {
         this.produtoRepositoryJpa = produtoRepositoryJpa;
     }
-    @Override
     public ProdutoBO save(ProdutoBO produtoBO) {
         ProdutoEntity entity = ProdutoEntityMapper.toEntity(produtoBO);
         ProdutoEntity pe = (ProdutoEntity) produtoRepositoryJpa.save(entity);
-        return ProdutoEntityMapper.toBO(pe);
+        return (ProdutoBO) ProdutoEntityMapper.toBO(pe);
     }
 
 }
