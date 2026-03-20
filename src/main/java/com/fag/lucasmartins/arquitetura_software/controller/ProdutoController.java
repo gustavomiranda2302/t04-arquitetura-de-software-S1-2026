@@ -21,9 +21,9 @@ public class ProdutoController {
 }
    @PostMapping
     public ResponseEntity<ProdutoDTO> criarProduto(@Validated @RequestBody ProdutoDTO dto) {
-        ProdutoBO produtoBO = ProdutoDTOMapper.toBo(dto);
+        ProdutoBO produtoBO = (ProdutoBO) ProdutoDTOMapper.toBo(dto);
 
-        ProdutoBO produtoCriadoBO = produtoService.criarProduto(produtoBO);
+        ProdutoBO produtoCriadoBO = (ProdutoBO) produtoService.criarProduto(produtoBO);
 
         ProdutoDTO produtoCriadoDTO = ProdutoDTOMapper.toDto(produtoCriadoBO);
 

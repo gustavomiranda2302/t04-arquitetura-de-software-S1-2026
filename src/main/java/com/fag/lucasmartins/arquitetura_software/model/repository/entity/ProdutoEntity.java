@@ -1,5 +1,6 @@
 package com.fag.lucasmartins.arquitetura_software.model.repository.entity;
 
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;

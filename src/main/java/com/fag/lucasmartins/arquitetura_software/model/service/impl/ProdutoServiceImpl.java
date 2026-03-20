@@ -1,4 +1,5 @@
 package com.fag.lucasmartins.arquitetura_software.model.service.impl;
+
 import org.springframework.stereotype.Service;
 
 import com.fag.lucasmartins.arquitetura_software.model.bo.ProdutoBO;
@@ -14,6 +15,7 @@ public class ProdutoServiceImpl implements ProdutoService {
         this.produtoRepository = produtoRepository;
     }
 
+
     @Override
     public ProdutoBO criarProduto(ProdutoBO produtoBO) {
         if (!produtoBO.produtoPremium()) {
@@ -23,6 +25,6 @@ public class ProdutoServiceImpl implements ProdutoService {
         Double precoFinal = produtoBO.calcularPrecoFinal();
         produtoBO.setPreco(precoFinal);
 
-        return produtoRepository.save(produtoBO);
+        return (ProdutoBO) produtoRepository.save(produtoBO);
     }
 }
