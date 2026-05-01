@@ -11,3 +11,7 @@ run:
   env:
     - name: SPRING_PROFILES_ACTIVE
       value: prod
+      cloud:
+  aws:
+    sqs:
+      queue-name: SQS-ENTRADA-ESTOQUE.fifo

@@ -34,7 +34,8 @@ public class PedidoSQSAdapter {
            log.info("Pedido processado com sucesso via SQS - pedidoId: {}", pedidoSalvo.getId()); 
         } catch (Exception e) {
             log.error("Erro ao processar evento de pedido via SQS - customerId: {}", dto.getCustomerId(), e);
-            return;
+            throw e;
+
         }
 
     }

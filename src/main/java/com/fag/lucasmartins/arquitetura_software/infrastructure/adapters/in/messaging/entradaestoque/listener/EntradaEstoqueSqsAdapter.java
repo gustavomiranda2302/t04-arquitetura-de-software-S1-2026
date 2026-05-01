@@ -9,8 +9,6 @@ import com.fag.lucasmartins.arquitetura_software.core.domain.commands.AdicionarE
 import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.messaging.entradaestoque.dto.EntradaEstoqueDTO;
 import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.messaging.entradaestoque.mapper.EntradaEstoqueDTOMapper;
 
-import io.awspring.cloud.sqs.annotation.SqsListener;
-
 @Component
 public class EntradaEstoqueSqsAdapter {
 
@@ -22,7 +20,7 @@ public class EntradaEstoqueSqsAdapter {
         this.estoqueServicePort = estoqueServicePort;
     }
 
-    @SqsListener("${aws.sqs.queue.entrada-estoque:default-queue.fifo}")
+    //@SqsListener("${aws.sqs.queue.entrada-estoque:default-queue.fifo}")
     public void receberMensagem(EntradaEstoqueDTO evento) {
         try {
             log.info("Evento de entrada de estoque recebido para o produto {}", evento.getProdutoId());
